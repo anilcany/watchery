@@ -192,13 +192,13 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
     <input class="in" id="okey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ör. 1a2b3c4d">
     <div class="acts"><button class="btn" id="saveokey">Kaydet</button></div>
     <div class="err" id="okeymsg"></div>
-    <h3>Otomatik yedek (GitHub)</h3>
-    <p>Açıksa her kayıt ya da değişiklikten birkaç saniye sonra sadece Watchery listen gizli GitHub depona yazılır. İnternet yoksa bağlantı gelince yedeklenir.</p>
+    <h3>Otomatik yedek ve eşitleme (GitHub)</h3>
+    <p>Açıksa her değişiklikten birkaç saniye sonra sadece Watchery listen gizli GitHub depondaki tek bir dosyaya yazılır. Uygulama her açıldığında da o dosyayla eşitlenir; aynı anahtarı girdiğin her telefon ve bilgisayarda aynı listeyi görürsün. İnternet yoksa bağlantı gelince eşitlenir.</p>
     <label for="ghtok">GitHub anahtarı</label>
     <input class="in" id="ghtok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
     <label for="ghrepo">Gizli depo</label>
     <input class="in" id="ghrepo" autocomplete="off" autocapitalize="off" spellcheck="false" value="watchery-backup">
-    <div class="acts"><button class="btn pri" id="ghsave">Kaydet ve yedekle</button><button class="btn" id="ghrestore">Yedekten geri yükle</button><button class="btn del" id="ghoff">Kapat</button></div>
+    <div class="acts"><button class="btn pri" id="ghsave">Kaydet ve yedekle</button><button class="btn" id="ghrestore">Şimdi eşitle</button><button class="btn del" id="ghoff">Kapat</button></div>
     <div class="err" id="ghmsg"></div>
     <h3>Elle yedek</h3>
     <p>Yedeği metin olarak kopyalayıp Notlar'a da saklayabilirsin.</p>
@@ -242,8 +242,10 @@ const clean=o=>{
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function load(){try{const a=JSON.parse(ls.get(LS,'[]'));return(Array.isArray(a)?a:[]).map(o=>{const c=clean(o);return c?{id:String(o.id||newId()),...c}:null}).filter(Boolean)}catch(e){return[]}}
 function save(){if(!ls.set(LS,JSON.stringify(items)))toast('Kaydedilemedi: telefonda yer kalmamış olabilir');markDirty()}
-function put(it){const i=items.findIndex(x=>x.id===it.id);if(i<0)items.push(it);else items[i]=it;save();render()}
-function remove(id){items=items.filter(x=>x.id!==id);save();render()}
+function put(it){delete dels[it.id];saveDels();const i=items.findIndex(x=>x.id===it.id);if(i<0)items.push(it);else items[i]=it;save();render()}
+function remove(id){dels[id]=Date.now();saveDels();items=items.filter(x=>x.id!==id);save();render()}
+let dels=(()=>{try{const o=JSON.parse(ls.get(LS+'.del','{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
+function saveDels(){const cut=Date.now()-400*864e5;for(const k in dels)if(!(dels[k]>cut))delete dels[k];ls.set(LS+'.del',JSON.stringify(dels))}
 
 /* ---------- GitHub backup ---------- */
 const LG='watchery.gh';
@@ -264,26 +266,36 @@ async function ghGet(){try{return await ghApi(fpath()+'?t='+Date.now())}catch(e)
 function markDirty(){if(!gh.token)return;gh.dirty=true;ghSave();clearTimeout(bkT);bkT=setTimeout(backup,2500)}
 function bkWarn(t){$('bkwarn').hidden=!t;$('bkwarn').textContent=t||''}
 const bkErr=e=>e?.code==='auth'?'Yedek anahtarının süresi dolmuş ya da iptal edilmiş. Ayarlar\'dan yenisini yapıştır; listen telefonda güvende.':e?.code==='notfound'||e?.code==='forbidden'?'Yedek deposuna erişilemiyor. Anahtarın bu depoya "Contents: Read and write" izni olduğundan emin ol.':'';
+function mergeData(a,da,b,db){
+  const del={...da};for(const k in db)if(!(del[k]>=db[k]))del[k]=db[k];
+  const m=new Map();
+  for(const x of [...a,...b]){const o=m.get(x.id);if(!o||(x.updated||0)>(o.updated||0))m.set(x.id,x)}
+  const out=[...m.values()].filter(x=>!(del[x.id]>=(x.updated||0)));
+  return{items:out,dels:del};
+}
+const canon=(it,d)=>JSON.stringify([it.slice().sort((x,y)=>x.id<y.id?-1:1),Object.keys(d).sort().map(k=>[k,d[k]])]);
 async function backup(){
-  if(!gh.token||!gh.dirty||bkBusy)return;
-  if(navigator.onLine===false)return;
+  if(!gh.token||bkBusy||navigator.onLine===false)return;
   bkBusy=true;
   try{
-    const body=JSON.stringify({app:'Watchery',version:1,saved:new Date().toISOString(),items:items.map(({id,...r})=>({id,...r}))},null,1);
-    for(let n=0;n<2;n++){
-      try{
-        if(!gh.sha){const f=await ghGet();gh.sha=f?.sha||''}
-        const res=await ghApi(fpath(),{method:'PUT',body:JSON.stringify({message:'Watchery yedeği ('+items.length+' kayıt)',content:b64e(body),...(gh.sha?{sha:gh.sha}:{})})});
-        gh.sha=res.content.sha;break;
-      }catch(e){if((e.code==='conflict'||e.code==='http')&&n===0){gh.sha='';continue}throw e}
+    for(let n=0;n<3;n++){
+      const f=await ghGet();
+      let ri=[],rd={};
+      if(f){const data=JSON.parse(b64d(f.content));const arr=Array.isArray(data)?data:data.items;ri=(Array.isArray(arr)?arr:[]).map(o=>{const c=clean(o);return c?{id:String(o.id||newId()),...c}:null}).filter(Boolean);rd=data&&typeof data.deleted==='object'&&!Array.isArray(data.deleted)?data.deleted:{}}
+      const mg=mergeData(items,dels,ri,rd);
+      if(canon(mg.items,mg.dels)!==canon(items,dels)){items=mg.items;dels=mg.dels;saveDels();ls.set(LS,JSON.stringify(items));render()}
+      if(f&&canon(mg.items,mg.dels)===canon(ri,rd)){gh.sha=f.sha;break}
+      const body=JSON.stringify({app:'Watchery',version:2,saved:new Date().toISOString(),items:mg.items,deleted:mg.dels},null,1);
+      try{const res=await ghApi(fpath(),{method:'PUT',body:JSON.stringify({message:'Watchery yedeği ('+mg.items.length+' kayıt)',content:b64e(body),...(f?{sha:f.sha}:{})})});gh.sha=res.content.sha;break}
+      catch(e){if(e.code==='conflict'&&n<2)continue;throw e}
     }
     gh.dirty=false;gh.last=Date.now();gh.err='';ghSave();bkWarn('');
-  }catch(e){gh.err=bkErr(e);ghSave();if(gh.err)bkWarn(gh.err)}
-  finally{bkBusy=false}
+  }catch(e){gh.err=bkErr(e)||(gh.dirty?'':'');ghSave();if(gh.err)bkWarn(gh.err)}
+  finally{bkBusy=false;if(!$('setsheet').classList.contains('on'))return;ghStatus()}
 }
 window.addEventListener('online',backup);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')backup()});
-function ghStatus(){const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Otomatik yedek kapalı.';return}if(gh.err){m.textContent=gh.err;return}const d=gh.last?new Date(gh.last):null;m.className='err ok';m.textContent=gh.dirty?'Yedeklenmeyi bekleyen değişiklik var.':d?'Son yedek: '+d.getDate()+' '+AY[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'Açık.'}
+function ghStatus(){const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Otomatik yedek kapalı.';return}if(gh.err){m.textContent=gh.err;return}const d=gh.last?new Date(gh.last):null;m.className='err ok';m.textContent=gh.dirty?'Yedeklenmeyi bekleyen değişiklik var.':d?'Son eşitleme: '+d.getDate()+' '+AY[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'Açık.'}
 
 /* ---------- TMDB ---------- */
 const okey=()=>ls.get(LO,'').trim();
@@ -411,7 +423,7 @@ $('form').addEventListener('submit',e=>{
   const was=!!editing;put(it);closeForm();toast(moved?'İzlediklerine taşındı':was?'Güncellendi':wl?'İzleyeceklerine eklendi':'Kaydedildi');
 });
 $('f-del').addEventListener('click',()=>{if(!editing)return;const it=editing;remove(it.id);lastDeleted=it;closeForm();toast('“'+it.title+'” silindi',true)});
-$('undo').addEventListener('click',()=>{if(lastDeleted){put(lastDeleted);lastDeleted=null;$('toast').classList.remove('on')}});
+$('undo').addEventListener('click',()=>{if(lastDeleted){put({...lastDeleted,updated:Date.now()});lastDeleted=null;$('toast').classList.remove('on')}});
 function toast(msg,undo){$('tmsg').textContent=msg;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2200)}
 
 $('q').addEventListener('input',render);
@@ -444,27 +456,12 @@ $('ghsave').addEventListener('click',async()=>{
     const u=await ghApi('/user');gh.owner=u.login;
     const rp=await ghApi('/repos/'+gh.owner+'/'+encodeURIComponent(repo));
     if(!rp.private){gh=prev;m.textContent='Bu depo herkese açık. Yedek için gizli (Private) bir depo kullan.';return}
-    ghSave();
-    if(!items.length){const f=await ghGet();if(f){gh.sha=f.sha;ghSave();$('ghrestore').click();return}}
     gh.dirty=true;ghSave();await backup();
     if(gh.err){m.textContent=gh.err}else ghStatus();
   }catch(e){gh=prev;m.textContent=bkErr(e)||'GitHub\'a ulaşılamadı. İnternetini kontrol edip tekrar dene.'}
 });
 $('ghoff').addEventListener('click',()=>{gh={};ls.del(LG);$('ghtok').value='';bkWarn('');ghStatus()});
-$('ghrestore').addEventListener('click',async()=>{
-  const m=$('ghmsg');m.className='err';
-  if(!gh.token){m.textContent='Önce anahtarı kaydet.';return}
-  m.textContent='Yedek okunuyor…';
-  try{
-    const f=await ghGet();if(!f){m.textContent='Depoda henüz yedek yok.';return}
-    gh.sha=f.sha;ghSave();
-    const data=JSON.parse(b64d(f.content));const arr=Array.isArray(data)?data:data.items;
-    if(!Array.isArray(arr)){m.textContent='Yedek okunamadı.';return}
-    const ids=new Set(items.map(x=>x.id)),keys=new Set(items.map(x=>x.title.toLocaleLowerCase('tr')+'|'+x.date+'|'+x.status));let n=0;
-    for(const o of arr){const c=clean(o);if(!c)continue;const k=c.title.toLocaleLowerCase('tr')+'|'+c.date+'|'+c.status;if((o.id&&ids.has(String(o.id)))||keys.has(k))continue;keys.add(k);items.push({id:String(o.id||newId()),...c});n++}
-    save();render();m.className='err ok';m.textContent=n?n+' kayıt yedekten geri yüklendi.':'Listen zaten yedekle aynı.';
-  }catch(e){m.textContent=bkErr(e)||'Yedek okunamadı, tekrar dene.'}
-});
+$('ghrestore').addEventListener('click',async()=>{const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Önce anahtarı kaydet.';return}m.textContent='Eşitleniyor…';const n0=items.length;await backup();if(!gh.err){m.className='err ok';m.textContent='Eşitlendi. '+items.length+' kayıt'+(items.length>n0?' ('+(items.length-n0)+' yeni geldi)':'')+'.'}});
 $('clearkey').addEventListener('click',()=>{ls.del(LK);$('key').value='';$('keymsg').className='err';$('keymsg').textContent='Anahtar silindi.'});
 $('copy').addEventListener('click',async()=>{
   const data=JSON.stringify(items.map(({id,...r})=>r));
@@ -480,7 +477,7 @@ $('doimp').addEventListener('click',()=>{
   save();render();$('imp').value='';$('bkmsg').textContent=n+' kayıt geri yüklendi.';
 });
 
-items=load();render();if(gh.err)bkWarn(gh.err);setTimeout(backup,1500);
+items=load();render();if(gh.err)bkWarn(gh.err);setTimeout(backup,800);
 try{navigator.storage?.persist?.()}catch(e){}
 }
 </script>
