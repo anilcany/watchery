@@ -40,6 +40,9 @@ h1{font:700 clamp(32px,8.5vw,40px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro
 .dhead .noimg{font-size:44px}
 .dhead h2{margin:0 0 8px}
 .dorig{font-size:13px;color:var(--mut);margin-top:6px}
+.ddir{font-size:14px;margin-top:8px}
+.ddir span{color:var(--mut)}
+.dnote{font-size:13px;color:var(--mut);margin:14px 4px 0}
 .mine{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:14px;border-radius:20px;background:var(--fill)}
 .mine .big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .mine .lbl{font-size:13px;color:var(--mut)}
@@ -258,7 +261,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(
 const cleanMeta=m=>{
   if(!m||typeof m!=='object')return null;
   const id=Number(m.tmdbId);if(!id)return null;
-  return{tmdbId:id,mediaType:m.mediaType==='tv'?'tv':'movie',year:String(m.year||'').slice(0,4),poster:okPath(m.poster),overview:String(m.overview||'').slice(0,2000),cast:Array.isArray(m.cast)?m.cast.slice(0,3).map(x=>String(x).slice(0,80)):[],original:String(m.original||'').slice(0,160),imdbId:/^tt\d{5,10}$/.test(m.imdbId||'')?m.imdbId:'',vote:Number(m.vote)>0&&Number(m.vote)<=10?Math.round(Number(m.vote)*10)/10:0,imdb:/^\d{1,2}(\.\d)?$/.test(m.imdb||'')?m.imdb:'',castP:Array.isArray(m.castP)?m.castP.slice(0,6).map(c=>({n:String(c?.n||'').slice(0,80),c:String(c?.c||'').slice(0,80),p:okPath(c?.p)})).filter(c=>c.n):[]};
+  return{tmdbId:id,mediaType:m.mediaType==='tv'?'tv':'movie',year:String(m.year||'').slice(0,4),poster:okPath(m.poster),overview:String(m.overview||'').slice(0,2000),cast:Array.isArray(m.cast)?m.cast.slice(0,3).map(x=>String(x).slice(0,80)):[],original:String(m.original||'').slice(0,160),imdbId:/^tt\d{5,10}$/.test(m.imdbId||'')?m.imdbId:'',vote:Number(m.vote)>0&&Number(m.vote)<=10?Math.round(Number(m.vote)*10)/10:0,imdb:/^\d{1,2}(\.\d)?$/.test(m.imdb||'')?m.imdb:'',castP:Array.isArray(m.castP)?m.castP.slice(0,6).map(c=>({n:String(c?.n||'').slice(0,80),c:String(c?.c||'').slice(0,80),p:okPath(c?.p)})).filter(c=>c.n):[],dir:Array.isArray(m.dir)?m.dir.slice(0,3).map(x=>String(x).slice(0,80)).filter(Boolean):[],dirLabel:m.dirLabel==='Created by'?'Created by':'Director',cv:m.cv===1?1:0};
 };
 const clean=o=>{
   const t=String(o?.title||'').trim().slice(0,120);
@@ -331,6 +334,7 @@ async function omdb(id){
   try{const r=await fetch('https://www.omdbapi.com/?i='+encodeURIComponent(id)+'&apikey='+encodeURIComponent(k));const j=await r.json();return j.imdbRating&&j.imdbRating!=='N/A'?j.imdbRating:''}catch(e){return''}
 }
 const rates=m=>(m?.imdb?`<span class="rate imdb">IMDb ${esc(fmtS(m.imdb))}</span>`:'');
+const dirOf=(type,d,cr)=>type==='tv'?(d?.created_by||[]).map(x=>x.name):(cr?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name);
 const castOf=cs=>cs.slice(0,6).map(c=>({n:c.name,c:c.character||c.roles?.[0]?.character||'',p:c.profile_path}));
 const key=()=>ls.get(LK,'').trim();
 async function tmdb(path,params,signal){
@@ -365,7 +369,7 @@ async function pick(id,type){
     let ov=d.overview||'';
     if(!ov){try{ov=(await tmdb('/'+type+'/'+id,{language:'en-US'})).overview||''}catch(e){}}
     const cs=(cr.cast||[]).slice().sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,6),cast=cs.slice(0,3).map(c=>c.name),castP=castOf(cs);
-    meta=cleanMeta({tmdbId:id,mediaType:type,year:String(d.release_date||d.first_air_date||'').slice(0,4),poster:d.poster_path,overview:ov,cast,original:d.original_title||d.original_name,imdbId:d.imdb_id||d.external_ids?.imdb_id||'',vote:d.vote_count>=5?d.vote_average:0,imdb:await omdb(d.imdb_id||d.external_ids?.imdb_id),castP});
+    meta=cleanMeta({tmdbId:id,mediaType:type,year:String(d.release_date||d.first_air_date||'').slice(0,4),poster:d.poster_path,overview:ov,cast,original:d.original_title||d.original_name,imdbId:d.imdb_id||d.external_ids?.imdb_id||'',vote:d.vote_count>=5?d.vote_average:0,imdb:await omdb(d.imdb_id||d.external_ids?.imdb_id),castP,dir:dirOf(type,d,cr),dirLabel:type==='tv'?'Created by':'Director',cv:1});
     $('f-title').value=d.title||d.name||$('f-title').value;
     setKind(type==='tv'?'dizi':'film');
     $('f-hint').textContent='';
@@ -410,26 +414,32 @@ function render(){
 
 /* ---------- detail ---------- */
 let dItem=null;
-function openDetail(it){dItem=it;drawDetail();$('dsheet').classList.add('on');loadCast(it)}
+function openDetail(it){dItem=it;dCast='';drawDetail();$('dsheet').classList.add('on');loadCast(it)}
 const closeDetail=()=>{$('dsheet').classList.remove('on');dItem=null};
 function drawDetail(){
   const x=dItem;if(!x)return;const m=x.meta||{},w=x.status==='watched';
   const cast=m.castP?.length?m.castP:(m.cast||[]).map(n=>({n,c:'',p:''}));
-  $('dbody').innerHTML=`<div class="dhead">${m.poster?`<img src="${IMG}w342${m.poster}" alt="Poster">`:`<span class="noimg">${esc(x.title.charAt(0).toLocaleUpperCase())}</span>`}<div><h2 id="dt">${esc(x.title)}</h2><div class="meta"><span class="tag ${x.kind}">${x.kind==='dizi'?'Series':'Movie'}</span>${m.year?`<span>${esc(m.year)}</span>`:''}${rates(m)}</div>${m.original&&m.original!==x.title?`<div class="dorig">${esc(m.original)}</div>`:''}</div></div>
+  $('dbody').innerHTML=`<div class="dhead">${m.poster?`<img src="${IMG}w342${m.poster}" alt="Poster">`:`<span class="noimg">${esc(x.title.charAt(0).toLocaleUpperCase())}</span>`}<div><h2 id="dt">${esc(x.title)}</h2><div class="meta"><span class="tag ${x.kind}">${x.kind==='dizi'?'Series':'Movie'}</span>${m.year?`<span>${esc(m.year)}</span>`:''}${rates(m)}</div>${m.original&&m.original!==x.title?`<div class="dorig">${esc(m.original)}</div>`:''}${m.dir?.length?`<div class="ddir"><span>${esc(m.dirLabel||'Director')}</span> ${esc(m.dir.join(', '))}</div>`:''}</div></div>
   <div class="mine">${w?`<div><div class="big">${esc(fmtS(x.score))}</div><div class="lbl">My rating</div></div><div class="grow"><div class="lbl">Watched</div><div>${esc(fmtDate(x.date))}</div></div>`:`<div class="grow"><b>On your watchlist</b><div class="lbl">Added ${esc(fmtDate(x.date))}</div></div><button type="button" class="seen" id="d-seen">Watched it ✓</button>`}</div>
   ${x.note?`<h3 class="dsec">My note</h3><p class="dtext">${esc(x.note)}</p>`:''}
   ${m.overview?`<h3 class="dsec">Plot</h3><p class="dtext">${esc(m.overview)}</p>`:''}
-  ${cast.length?`<h3 class="dsec">Cast</h3><div class="castg" id="dcast">${cast.map(c=>`<div>${c.p?`<img src="${IMG}w185${c.p}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="ph">${esc(c.n.charAt(0))}</span>`}<b>${esc(c.n)}</b>${c.c?`<span>${esc(c.c)}</span>`:''}</div>`).join('')}</div>`:''}
+  ${dCast?`<p class="dnote">${dCast==='loading'?'Loading cast photos…':dCast==='nokey'?'Add your TMDB key in Settings to see cast photos and the director.':dCast==='badkey'?'TMDB did not accept your key. Check it in Settings.':'Could not load cast photos from TMDB. Open this again to retry.'}</p>`:''}${cast.length?`<h3 class="dsec">Cast</h3><div class="castg" id="dcast">${cast.map(c=>`<div>${c.p?`<img src="${IMG}w185${c.p}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="ph">${esc(c.n.charAt(0))}</span>`}<b>${esc(c.n)}</b>${c.c?`<span>${esc(c.c)}</span>`:''}</div>`).join('')}</div>`:''}
   ${m.imdbId?`<div class="links" style="margin:16px 4px 0"><a href="https://www.imdb.com/title/${esc(m.imdbId)}/" target="_blank" rel="noopener">Open on IMDb</a></div>`:''}
   <div class="acts"><span class="grow"></span><button type="button" class="btn" id="d-close">Close</button><button type="button" class="btn pri" id="d-edit">Edit</button></div>`;
 }
+let dCast='';
 async function loadCast(it){
-  const m=it.meta;if(!m?.tmdbId||m.castP?.length||!key())return;
-  try{const cr=await tmdb('/'+m.mediaType+'/'+m.tmdbId+(m.mediaType==='tv'?'/aggregate_credits':'/credits'),{language:'en-US'});
+  const m=it.meta;if(!m?.tmdbId||m.cv===1)return;
+  if(!key()){dCast='nokey';drawDetail();return}
+  dCast='loading';drawDetail();
+  try{
+    const tv=m.mediaType==='tv';
+    const [d,cr]=await Promise.all([tv?tmdb('/tv/'+m.tmdbId,{language:'en-US'}):Promise.resolve(null),tmdb('/'+m.mediaType+'/'+m.tmdbId+(tv?'/aggregate_credits':'/credits'),{language:'en-US'})]);
     const cs=(cr.cast||[]).slice().sort((a,b)=>(a.order??99)-(b.order??99));
-    const nm=cleanMeta({...m,castP:castOf(cs)});const cur=items.find(x=>x.id===it.id);if(!cur||!nm)return;
-    const up={...cur,meta:nm};const i=items.indexOf(cur);items[i]=up;save();if(dItem?.id===it.id){dItem=up;drawDetail()}
-  }catch(e){}
+    const nm=cleanMeta({...m,castP:castOf(cs),dir:dirOf(m.mediaType,d,cr),dirLabel:tv?'Created by':'Director',cv:1});
+    const i=items.findIndex(x=>x.id===it.id);if(i<0||!nm)return;
+    const up={...items[i],meta:nm};items[i]=up;save();dCast='';if(dItem?.id===it.id){dItem=up;drawDetail()}
+  }catch(e){dCast=e?.code==='badkey'?'badkey':'error';if(dItem?.id===it.id)drawDetail()}
 }
 $('dbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!dItem)return;const it=dItem;if(t.id==='d-close')closeDetail();else if(t.id==='d-edit'){closeDetail();openForm(it)}else if(t.id==='d-seen'){closeDetail();openForm(it,true)}});
 $('dsheet').addEventListener('click',e=>{if(e.target===$('dsheet'))closeDetail()});
@@ -534,7 +544,7 @@ $('doimp').addEventListener('click',()=>{
   save();render();$('imp').value='';$('bkmsg').textContent=n+' entries restored.';
 });
 
-const BUILD='202612061158';
+const BUILD='202612061211';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&String(j.v)>BUILD&&ls0('watchery.reloaded')!==String(j.v)&&!$('sheet').classList.contains('on')&&!$('setsheet').classList.contains('on')){try{localStorage.setItem('watchery.reloaded',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,300);
 items=load();render();if(gh.err)bkWarn(gh.err);setTimeout(backup,800);
