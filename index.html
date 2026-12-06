@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -119,22 +119,22 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 <body>
 <header class="top"><div class="wrap">
   <div class="hd"><h1>Watchery</h1>
-  <button class="gear" id="openset" aria-label="Ayarlar ve yedek"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+  <button class="gear" id="openset" aria-label="Settings and backup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="stats" id="stats"></div>
   <div id="bkwarn" hidden style="margin-top:10px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px"></div>
 </div></header>
 <div class="bar"><div class="wrap">
-  <div class="tabs" id="views" role="group" aria-label="Liste"><button data-v="watched" aria-pressed="true" id="tw">İzlediklerim</button><button data-v="watchlist" aria-pressed="false" id="tl">İzleyeceklerim</button></div>
-  <input class="search" id="q" type="search" placeholder="Listende ara" autocomplete="off" aria-label="Listende ara">
+  <div class="tabs" id="views" role="group" aria-label="List"><button data-v="watched" aria-pressed="true" id="tw">Watched</button><button data-v="watchlist" aria-pressed="false" id="tl">Watchlist</button></div>
+  <input class="search" id="q" type="search" placeholder="Search your list" autocomplete="off" aria-label="Search your list">
   <div class="row">
-    <div class="seg" id="filt" role="group" aria-label="Tür filtresi">
-      <button data-f="all" aria-pressed="true">Tümü</button><button data-f="film" aria-pressed="false">Filmler</button><button data-f="dizi" aria-pressed="false">Diziler</button>
+    <div class="seg" id="filt" role="group" aria-label="Type filter">
+      <button data-f="all" aria-pressed="true">All</button><button data-f="film" aria-pressed="false">Movies</button><button data-f="dizi" aria-pressed="false">Series</button>
     </div>
-    <select id="sort" aria-label="Sırala">
-      <option value="date">En yeni</option>
-      <option value="score">En yüksek puan</option>
-      <option value="low">En düşük puan</option>
-      <option value="az">A'dan Z'ye</option>
+    <select id="sort" aria-label="Sort">
+      <option value="date">Newest</option>
+      <option value="score">Highest rated</option>
+      <option value="low">Lowest rated</option>
+      <option value="az">A to Z</option>
     </select>
   </div>
 </div></div>
@@ -143,73 +143,73 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
     <div class="list" id="list"></div>
     <div class="empty" id="empty" hidden></div>
   </div>
-  <div class="foot"><svg width="54" height="22" viewBox="0 0 54 22" aria-hidden="true"><rect width="54" height="22" rx="6" fill="#0d253f"/><text x="27" y="15.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#01b4e4">TMDB</text></svg><span>Film bilgileri ve afişler TMDB'den gelir. Bu uygulama TMDB API'sini kullanır ancak TMDB tarafından onaylanmamıştır.</span></div>
+  <div class="foot"><svg width="54" height="22" viewBox="0 0 54 22" aria-hidden="true"><rect width="54" height="22" rx="6" fill="#0d253f"/><text x="27" y="15.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#01b4e4">TMDB</text></svg><span>Movie data and posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></div>
 </main>
-<button class="fab" id="add">+ Ekle</button>
+<button class="fab" id="add">+ Add</button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="fh">
   <form class="panel" id="form" novalidate>
-    <h2 id="fh">Yeni kayıt</h2>
-    <label for="f-title">Film ya da dizi adı</label>
-    <input class="in" id="f-title" maxlength="120" autocomplete="off" placeholder="ör. Kış Uykusu">
+    <h2 id="fh">New entry</h2>
+    <label for="f-title">Movie or series title</label>
+    <input class="in" id="f-title" maxlength="120" autocomplete="off" placeholder="e.g. Winter Sleep">
     <div class="hint" id="f-hint"></div>
     <div class="sugg" id="sugg"></div>
     <div id="det"></div>
-    <label>Tür</label>
-    <div class="seg" id="f-kind" role="group" aria-label="Tür">
-      <button type="button" data-k="film" aria-pressed="true">Film</button><button type="button" data-k="dizi" aria-pressed="false">Dizi</button>
+    <label>Type</label>
+    <div class="seg" id="f-kind" role="group" aria-label="Type">
+      <button type="button" data-k="film" aria-pressed="true">Movie</button><button type="button" data-k="dizi" aria-pressed="false">Series</button>
     </div>
     <div id="rated">
-    <label>Puan</label>
+    <label>Your rating</label>
     <div class="nums" id="f-score"></div>
-    <div class="half"><button type="button" id="f-half" aria-pressed="false">+ ½ buçuk</button><output id="f-out"></output></div>
-    <label for="f-date">İzleme tarihi</label>
+    <div class="half"><button type="button" id="f-half" aria-pressed="false">+ ½</button><output id="f-out"></output></div>
+    <label for="f-date">Date watched</label>
     <input class="in" id="f-date" type="date">
     </div>
-    <label for="f-note">Not</label>
-    <textarea id="f-note" rows="3" maxlength="600" placeholder="Kısa bir not (isteğe bağlı)"></textarea>
+    <label for="f-note">Note</label>
+    <textarea id="f-note" rows="3" maxlength="600" placeholder="A short note (optional)"></textarea>
     <div class="err" id="ferr"></div>
     <div class="acts">
-      <button type="button" class="btn del" id="f-del" hidden>Sil</button>
-      <button type="button" class="btn" id="f-seen" hidden>İzledim ✓</button>
+      <button type="button" class="btn del" id="f-del" hidden>Delete</button>
+      <button type="button" class="btn" id="f-seen" hidden>Watched it ✓</button>
       <span class="grow"></span>
-      <button type="button" class="btn" id="f-cancel">Vazgeç</button>
-      <button type="submit" class="btn pri" id="f-save">Kaydet</button>
+      <button type="button" class="btn" id="f-cancel">Cancel</button>
+      <button type="submit" class="btn pri" id="f-save">Save</button>
     </div>
   </form>
 </div>
 
 <div class="sheet" id="setsheet" role="dialog" aria-modal="true" aria-labelledby="sh">
   <div class="panel set">
-    <h2 id="sh">Ayarlar</h2>
-    <h3>TMDB anahtarı</h3>
-    <p>İsteğe bağlı. Film adını yazınca afiş, konu ve oyuncuların gelmesi için TMDB'deki "API Read Access Token"ı (ya da API anahtarını) buraya yapıştır. Sadece bu telefonda saklanır.</p>
+    <h2 id="sh">Settings</h2>
+    <h3>TMDB key</h3>
+    <p>Optional. Paste your TMDB "API Read Access Token" (or API key) here so posters, plot and cast appear when you type a title. It stays on this device.</p>
     <input class="in" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eyJhbGciOi…">
-    <div class="acts"><button class="btn pri" id="savekey">Kaydet ve dene</button><button class="btn" id="clearkey">Anahtarı sil</button></div>
+    <div class="acts"><button class="btn pri" id="savekey">Save and test</button><button class="btn" id="clearkey">Remove key</button></div>
     <div class="err" id="keymsg"></div>
-    <h3>IMDb puanı (isteğe bağlı)</h3>
-    <p>TMDB puanı kendiliğinden gelir. IMDb puanını da görmek istersen omdbapi.com'dan alacağın ücretsiz anahtarı buraya yapıştır.</p>
-    <input class="in" id="okey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ör. 1a2b3c4d">
-    <div class="acts"><button class="btn" id="saveokey">Kaydet</button></div>
+    <h3>IMDb rating (optional)</h3>
+    <p>The TMDB rating comes automatically. To also see IMDb ratings, paste a free key from omdbapi.com here.</p>
+    <input class="in" id="okey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 1a2b3c4d">
+    <div class="acts"><button class="btn" id="saveokey">Save</button></div>
     <div class="err" id="okeymsg"></div>
-    <h3>Otomatik yedek ve eşitleme (GitHub)</h3>
-    <p>Açıksa her değişiklikten birkaç saniye sonra sadece Watchery listen gizli GitHub depondaki tek bir dosyaya yazılır. Uygulama her açıldığında da o dosyayla eşitlenir; aynı anahtarı girdiğin her telefon ve bilgisayarda aynı listeyi görürsün. İnternet yoksa bağlantı gelince eşitlenir.</p>
-    <label for="ghtok">GitHub anahtarı</label>
+    <h3>Automatic backup and sync (GitHub)</h3>
+    <p>When on, a few seconds after each change only your Watchery list is written to a single file in your private GitHub repo. The app also syncs with that file every time it opens, so every phone and computer with the same token shows the same list. Offline changes sync when you are back online.</p>
+    <label for="ghtok">GitHub token</label>
     <input class="in" id="ghtok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
-    <label for="ghrepo">Gizli depo</label>
+    <label for="ghrepo">Private repo</label>
     <input class="in" id="ghrepo" autocomplete="off" autocapitalize="off" spellcheck="false" value="watchery-backup">
-    <div class="acts"><button class="btn pri" id="ghsave">Kaydet ve yedekle</button><button class="btn" id="ghrestore">Şimdi eşitle</button><button class="btn del" id="ghoff">Kapat</button></div>
+    <div class="acts"><button class="btn pri" id="ghsave">Save and back up</button><button class="btn" id="ghrestore">Sync now</button><button class="btn del" id="ghoff">Turn off</button></div>
     <div class="err" id="ghmsg"></div>
-    <h3>Elle yedek</h3>
-    <p>Yedeği metin olarak kopyalayıp Notlar'a da saklayabilirsin.</p>
-    <div class="acts"><button class="btn" id="copy">Yedeği kopyala</button></div>
-    <label for="imp">Yedeği geri yükle (kopyaladığın metni yapıştır)</label>
+    <h3>Manual backup</h3>
+    <p>You can also copy the backup as text and keep it in Notes.</p>
+    <div class="acts"><button class="btn" id="copy">Copy backup</button></div>
+    <label for="imp">Restore a backup (paste the copied text)</label>
     <textarea id="imp" rows="4" placeholder='[{"title":"..."}]'></textarea>
-    <div class="acts"><button class="btn" id="doimp">Geri yükle</button><span class="grow"></span><button class="btn pri" id="closeset">Kapat</button></div>
+    <div class="acts"><button class="btn" id="doimp">Restore</button><span class="grow"></span><button class="btn pri" id="closeset">Close</button></div>
     <div class="err" id="bkmsg"></div>
   </div>
 </div>
-<div class="toast" id="toast"><span id="tmsg"></span><button id="undo" hidden>Geri al</button></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="undo" hidden>Undo</button></div>
 
 <script>
 {
@@ -217,9 +217,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-const fmtS=n=>String(n).replace('.',',');
-const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?(+m[3])+' '+AY[+m[2]-1]+' '+m[1]:''};
+const AY=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtS=n=>String(n);
+const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?AY[+m[2]-1]+' '+(+m[3])+', '+m[1]:''};
 const IMG='https://image.tmdb.org/t/p/';
 const okPath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_\-]+\.(jpg|jpeg|png|webp)$/.test(p)?p:'';
 const LS='izlediklerim.v1',LK='izlediklerim.tmdb',LO='izlediklerim.omdb';
@@ -241,7 +241,7 @@ const clean=o=>{
 };
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function load(){try{const a=JSON.parse(ls.get(LS,'[]'));return(Array.isArray(a)?a:[]).map(o=>{const c=clean(o);return c?{id:String(o.id||newId()),...c}:null}).filter(Boolean)}catch(e){return[]}}
-function save(){if(!ls.set(LS,JSON.stringify(items)))toast('Kaydedilemedi: telefonda yer kalmamış olabilir');markDirty()}
+function save(){if(!ls.set(LS,JSON.stringify(items)))toast('Could not save: your device may be out of space');markDirty()}
 function put(it){delete dels[it.id];saveDels();const i=items.findIndex(x=>x.id===it.id);if(i<0)items.push(it);else items[i]=it;save();render()}
 function remove(id){dels[id]=Date.now();saveDels();items=items.filter(x=>x.id!==id);save();render()}
 let dels=(()=>{try{const o=JSON.parse(ls.get(LS+'.del','{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}})();
@@ -265,7 +265,7 @@ const fpath=()=>'/repos/'+gh.owner+'/'+encodeURIComponent(gh.repo)+'/contents/wa
 async function ghGet(){try{return await ghApi(fpath()+'?t='+Date.now())}catch(e){if(e.code==='notfound')return null;throw e}}
 function markDirty(){if(!gh.token)return;gh.dirty=true;ghSave();clearTimeout(bkT);bkT=setTimeout(backup,2500)}
 function bkWarn(t){$('bkwarn').hidden=!t;$('bkwarn').textContent=t||''}
-const bkErr=e=>e?.code==='auth'?'Yedek anahtarının süresi dolmuş ya da iptal edilmiş. Ayarlar\'dan yenisini yapıştır; listen telefonda güvende.':e?.code==='notfound'||e?.code==='forbidden'?'Yedek deposuna erişilemiyor. Anahtarın bu depoya "Contents: Read and write" izni olduğundan emin ol.':'';
+const bkErr=e=>e?.code==='auth'?'Your backup token has expired or was revoked. Paste a new one in Settings; your list is safe on this device.':e?.code==='notfound'||e?.code==='forbidden'?'Cannot reach the backup repo. Make sure the token has "Contents: Read and write" access to it.':'';
 function mergeData(a,da,b,db){
   const del={...da};for(const k in db)if(!(del[k]>=db[k]))del[k]=db[k];
   const m=new Map();
@@ -286,7 +286,7 @@ async function backup(){
       if(canon(mg.items,mg.dels)!==canon(items,dels)){items=mg.items;dels=mg.dels;saveDels();ls.set(LS,JSON.stringify(items));render()}
       if(f&&canon(mg.items,mg.dels)===canon(ri,rd)){gh.sha=f.sha;break}
       const body=JSON.stringify({app:'Watchery',version:2,saved:new Date().toISOString(),items:mg.items,deleted:mg.dels},null,1);
-      try{const res=await ghApi(fpath(),{method:'PUT',body:JSON.stringify({message:'Watchery yedeği ('+mg.items.length+' kayıt)',content:b64e(body),...(f?{sha:f.sha}:{})})});gh.sha=res.content.sha;break}
+      try{const res=await ghApi(fpath(),{method:'PUT',body:JSON.stringify({message:'Watchery backup ('+mg.items.length+' entries)',content:b64e(body),...(f?{sha:f.sha}:{})})});gh.sha=res.content.sha;break}
       catch(e){if(e.code==='conflict'&&n<2)continue;throw e}
     }
     gh.dirty=false;gh.last=Date.now();gh.err='';ghSave();bkWarn('');
@@ -295,7 +295,7 @@ async function backup(){
 }
 window.addEventListener('online',backup);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')backup()});
-function ghStatus(){const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Otomatik yedek kapalı.';return}if(gh.err){m.textContent=gh.err;return}const d=gh.last?new Date(gh.last):null;m.className='err ok';m.textContent=gh.dirty?'Yedeklenmeyi bekleyen değişiklik var.':d?'Son eşitleme: '+d.getDate()+' '+AY[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes()):'Açık.'}
+function ghStatus(){const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Automatic backup is off.';return}if(gh.err){m.textContent=gh.err;return}const d=gh.last?new Date(gh.last):null;m.className='err ok';m.textContent=gh.dirty?'Changes waiting to be backed up.':d?'Last sync: '+AY[d.getMonth()]+' '+d.getDate()+', '+pad(d.getHours())+':'+pad(d.getMinutes()):'On.'}
 
 /* ---------- TMDB ---------- */
 const okey=()=>ls.get(LO,'').trim();
@@ -318,22 +318,22 @@ async function tmdb(path,params,signal){
 }
 async function search(q){
   sCtl?.abort();sCtl=new AbortController();
-  $('f-hint').textContent='Aranıyor…';
+  $('f-hint').textContent='Searching…';
   try{
-    const d=await tmdb('/search/multi',{query:q,language:'tr-TR',include_adult:'false'},sCtl.signal);
+    const d=await tmdb('/search/multi',{query:q,language:'en-US',include_adult:'false'},sCtl.signal);
     const res=(d.results||[]).filter(r=>r.media_type==='movie'||r.media_type==='tv').slice(0,6);
-    $('f-hint').textContent=res.length?'Doğru olanı seç:':'TMDB\'de bulunamadı. Adı farklı yazmayı dene ya da elle kaydet.';
-    $('sugg').innerHTML=res.map(r=>{const t=r.title||r.name||'',y=String(r.release_date||r.first_air_date||'').slice(0,4),p=okPath(r.poster_path);return`<button type="button" data-id="${esc(r.id)}" data-t="${esc(r.media_type)}">${p?`<img src="${IMG}w92${p}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(t)}</b><span>${r.media_type==='tv'?'Dizi':'Film'}${y?' · '+esc(y):''}</span></span></button>`}).join('');
+    $('f-hint').textContent=res.length?'Pick the right one:':'Not found on TMDB. Try another spelling or just save it.';
+    $('sugg').innerHTML=res.map(r=>{const t=r.title||r.name||'',y=String(r.release_date||r.first_air_date||'').slice(0,4),p=okPath(r.poster_path);return`<button type="button" data-id="${esc(r.id)}" data-t="${esc(r.media_type)}">${p?`<img src="${IMG}w92${p}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${esc(t)}</b><span>${r.media_type==='tv'?'Series':'Movie'}${y?' · '+esc(y):''}</span></span></button>`}).join('');
   }catch(e){
     if(e?.name==='AbortError')return;
     $('sugg').innerHTML='';
-    $('f-hint').textContent=e?.code==='badkey'?'TMDB anahtarı geçersiz. Ayarlar\'dan kontrol et.':'TMDB\'ye ulaşılamadı. İnternetini kontrol et ya da elle kaydet.';
+    $('f-hint').textContent=e?.code==='badkey'?'Invalid TMDB key. Check it in Settings.':'Could not reach TMDB. Check your connection or just save it.';
   }
 }
 async function pick(id,type){
-  $('f-hint').textContent='Bilgiler getiriliyor…';$('sugg').innerHTML='';
+  $('f-hint').textContent='Fetching details…';$('sugg').innerHTML='';
   try{
-    const [d,cr]=await Promise.all([tmdb('/'+type+'/'+id,{language:'tr-TR',append_to_response:'external_ids'}),tmdb('/'+type+'/'+id+(type==='tv'?'/aggregate_credits':'/credits'),{language:'tr-TR'})]);
+    const [d,cr]=await Promise.all([tmdb('/'+type+'/'+id,{language:'en-US',append_to_response:'external_ids'}),tmdb('/'+type+'/'+id+(type==='tv'?'/aggregate_credits':'/credits'),{language:'en-US'})]);
     let ov=d.overview||'';
     if(!ov){try{ov=(await tmdb('/'+type+'/'+id,{language:'en-US'})).overview||''}catch(e){}}
     const cast=(cr.cast||[]).slice().sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,3).map(c=>c.name);
@@ -342,12 +342,12 @@ async function pick(id,type){
     setKind(type==='tv'?'dizi':'film');
     $('f-hint').textContent='';
     showDet();
-  }catch(e){$('f-hint').textContent=e?.code==='badkey'?'TMDB anahtarı geçersiz.':'Bilgiler getirilemedi, tekrar dene.'}
+  }catch(e){$('f-hint').textContent=e?.code==='badkey'?'Invalid TMDB key.':'Could not fetch details, try again.'}
 }
 function showDet(){
   const m=meta;
   if(!m){$('det').innerHTML='';return}
-  $('det').innerHTML=`<div class="det">${m.poster?`<img src="${IMG}w185${m.poster}" alt="Afiş">`:'<div></div>'}<div><h3>${esc($('f-title').value)}${m.year?' ('+esc(m.year)+')':''}</h3>${m.original&&m.original!==$('f-title').value?`<div class="x">${esc(m.original)}</div>`:''}${m.cast.length?`<div class="x"><b>Oyuncular:</b> ${esc(m.cast.join(', '))}</div>`:''}<div class="meta" style="margin-top:4px">${rates(m)}</div><p>${m.overview?esc(m.overview):'<span class="x">TMDB\'de konu özeti yok.</span>'}</p><div class="links">${m.imdbId?`<a href="https://www.imdb.com/title/${esc(m.imdbId)}/" target="_blank" rel="noopener">IMDb'de aç</a>`:''}<a href="https://www.themoviedb.org/${m.mediaType}/${esc(m.tmdbId)}" target="_blank" rel="noopener">TMDB'de aç</a></div><button type="button" class="unl" id="unlink">Bu eşleşmeyi kaldır</button></div></div>`;
+  $('det').innerHTML=`<div class="det">${m.poster?`<img src="${IMG}w185${m.poster}" alt="Poster">`:'<div></div>'}<div><h3>${esc($('f-title').value)}${m.year?' ('+esc(m.year)+')':''}</h3>${m.original&&m.original!==$('f-title').value?`<div class="x">${esc(m.original)}</div>`:''}${m.cast.length?`<div class="x"><b>Cast:</b> ${esc(m.cast.join(', '))}</div>`:''}<div class="meta" style="margin-top:4px">${rates(m)}</div><p>${m.overview?esc(m.overview):'<span class="x">No synopsis on TMDB.</span>'}</p><div class="links">${m.imdbId?`<a href="https://www.imdb.com/title/${esc(m.imdbId)}/" target="_blank" rel="noopener">Open on IMDb</a>`:''}<a href="https://www.themoviedb.org/${m.mediaType}/${esc(m.tmdbId)}" target="_blank" rel="noopener">Open on TMDB</a></div><button type="button" class="unl" id="unlink">Remove this match</button></div></div>`;
 }
 $('det').addEventListener('click',e=>{if(e.target.id==='unlink'){meta=null;showDet()}});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.id,b.dataset.t)});
@@ -362,22 +362,22 @@ $('f-title').addEventListener('input',()=>{
 
 /* ---------- list ---------- */
 function render(){
-  const q=$('q').value.trim().toLocaleLowerCase('tr');
+  const q=$('q').value.trim().toLocaleLowerCase();
   const wl=view==='watchlist',mine=items.filter(x=>x.status===view);
-  let v=mine.filter(x=>(filter==='all'||x.kind===filter)&&(!q||(x.title+' '+x.note+' '+(x.meta?.cast||[]).join(' ')+' '+(x.meta?.original||'')).toLocaleLowerCase('tr').includes(q)));
-  const cmp={date:(a,b)=>b.date.localeCompare(a.date)||b.created-a.created,score:(a,b)=>(wl?(+(b.meta?.imdb||b.meta?.vote||0))-(+(a.meta?.imdb||a.meta?.vote||0)):b.score-a.score)||b.date.localeCompare(a.date),low:(a,b)=>(wl?(+(a.meta?.imdb||a.meta?.vote||0))-(+(b.meta?.imdb||b.meta?.vote||0)):a.score-b.score)||b.date.localeCompare(a.date),az:(a,b)=>a.title.localeCompare(b.title,'tr')}[$('sort').value];
+  let v=mine.filter(x=>(filter==='all'||x.kind===filter)&&(!q||(x.title+' '+x.note+' '+(x.meta?.cast||[]).join(' ')+' '+(x.meta?.original||'')).toLocaleLowerCase().includes(q)));
+  const cmp={date:(a,b)=>b.date.localeCompare(a.date)||b.created-a.created,score:(a,b)=>(wl?(+(b.meta?.imdb||b.meta?.vote||0))-(+(a.meta?.imdb||a.meta?.vote||0)):b.score-a.score)||b.date.localeCompare(a.date),low:(a,b)=>(wl?(+(a.meta?.imdb||a.meta?.vote||0))-(+(b.meta?.imdb||b.meta?.vote||0)):a.score-b.score)||b.date.localeCompare(a.date),az:(a,b)=>a.title.localeCompare(b.title,'en')}[$('sort').value];
   v.sort(cmp);
-  $('list').innerHTML=v.map(x=>{const m=x.meta;return`<div class="stub" role="button" tabindex="0" data-id="${esc(x.id)}">${m?.poster?`<img class="post" src="${IMG}w154${m.poster}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="noimg">${esc(x.title.charAt(0).toLocaleUpperCase('tr'))}</span>`}<div class="info"><div class="t">${esc(x.title)}</div><div class="meta"><span class="tag ${x.kind}">${x.kind==='dizi'?'Dizi':'Film'}</span>${m?.year?`<span>${esc(m.year)}</span>`:''}${wl?'':`<span>·</span><span>${esc(fmtDate(x.date))}</span>`}${rates(m)}</div>${m?.cast?.length?`<div class="cast">${esc(m.cast.join(', '))}</div>`:''}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>${wl?`<div class="score wl"><button type="button" class="seen" data-seen="${esc(x.id)}">İzledim ✓</button></div>`:`<div class="score"><b>${esc(fmtS(x.score))}</b><small>/ 10</small></div>`}</div>`}).join('');
+  $('list').innerHTML=v.map(x=>{const m=x.meta;return`<div class="stub" role="button" tabindex="0" data-id="${esc(x.id)}">${m?.poster?`<img class="post" src="${IMG}w154${m.poster}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="noimg">${esc(x.title.charAt(0).toLocaleUpperCase())}</span>`}<div class="info"><div class="t">${esc(x.title)}</div><div class="meta"><span class="tag ${x.kind}">${x.kind==='dizi'?'Series':'Movie'}</span>${m?.year?`<span>${esc(m.year)}</span>`:''}${wl?'':`<span>·</span><span>${esc(fmtDate(x.date))}</span>`}${rates(m)}</div>${m?.cast?.length?`<div class="cast">${esc(m.cast.join(', '))}</div>`:''}${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>${wl?`<div class="score wl"><button type="button" class="seen" data-seen="${esc(x.id)}">Watched it ✓</button></div>`:`<div class="score"><b>${esc(fmtS(x.score))}</b><small>/ 10</small></div>`}</div>`}).join('');
   const e=$('empty');
-  if(!mine.length){e.hidden=false;e.innerHTML=wl?'<h2>İzleyeceklerin boş</h2><p>İzlemek istediğin bir film ya da diziyi eklemek için <b>+ Ekle</b>\'ye dokun. İzleyince kartındaki <b>İzledim ✓</b> ile puan verip izlediklerine taşırsın.</p>':'<h2>Listen henüz boş</h2><p>İzlediğin ilk film ya da diziyi eklemek için sağ alttaki <b>+ Ekle</b> düğmesine dokun.</p>'}
-  else if(!v.length){e.hidden=false;e.innerHTML='<h2>Sonuç yok</h2><p>Aramanı ya da filtreyi değiştirmeyi dene.</p>'}
+  if(!mine.length){e.hidden=false;e.innerHTML=wl?'<h2>Your watchlist is empty</h2><p>Tap <b>+ Add</b> to save a movie or series you want to watch. Once you have seen it, tap <b>Watched it ✓</b> on its card to rate it and move it to Watched.</p>':'<h2>Nothing here yet</h2><p>Tap <b>+ Add</b> at the bottom right to log the first movie or series you watched.</p>'}
+  else if(!v.length){e.hidden=false;e.innerHTML='<h2>No results</h2><p>Try a different search or filter.</p>'}
   else e.hidden=true;
   const W=items.filter(x=>x.status==='watched'),L=items.length-W.length;
-  $('tw').textContent='İzlediklerim ('+W.length+')';$('tl').textContent='İzleyeceklerim ('+L+')';
+  $('tw').textContent='Watched ('+W.length+')';$('tl').textContent='Watchlist ('+L+')';
   for(const b of $('views').children)b.setAttribute('aria-pressed',String(b.dataset.v===view));
   const f=W.filter(x=>x.kind==='film').length,d=W.length-f;
-  const avg=W.length?(W.reduce((s,x)=>s+x.score,0)/W.length).toFixed(1).replace('.',','):'–';
-  $('stats').innerHTML=`<span class="stat"><b>${f}</b>film</span><span class="stat"><b>${d}</b>dizi</span><span class="stat"><b>${avg}</b>ortalama puan</span><span class="stat"><b>${L}</b>izlenecek</span>`;
+  const avg=W.length?(W.reduce((s,x)=>s+x.score,0)/W.length).toFixed(1):'–';
+  $('stats').innerHTML=`<span class="stat"><b>${f}</b>${f===1?'movie':'movies'}</span><span class="stat"><b>${d}</b>series</span><span class="stat"><b>${avg}</b>avg rating</span><span class="stat"><b>${L}</b>to watch</span>`;
 }
 
 /* ---------- form ---------- */
@@ -388,8 +388,8 @@ $('f-half').addEventListener('click',()=>{if(score&&score<10)setScore(score,!hal
 $('f-score').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScore(+b.dataset.s,half)});
 $('f-kind').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)});
 
-function setStatus(st){status=st;$('rated').hidden=st==='watchlist';$('f-seen').hidden=!(editing&&st==='watchlist');$('fh').textContent=editing?(st==='watchlist'?'İzleyeceklerim':'Kaydı düzenle'):(st==='watchlist'?'İzleyeceklerime ekle':'Yeni kayıt')}
-$('f-seen').addEventListener('click',()=>{setStatus('watched');$('fh').textContent='İzledim: puan ver';$('f-date').value=today();$('f-seen').hidden=true;$('rated').scrollIntoView({block:'center'})});
+function setStatus(st){status=st;$('rated').hidden=st==='watchlist';$('f-seen').hidden=!(editing&&st==='watchlist');$('fh').textContent=editing?(st==='watchlist'?'Watchlist':'Edit entry'):(st==='watchlist'?'Add to watchlist':'New entry')}
+$('f-seen').addEventListener('click',()=>{setStatus('watched');$('fh').textContent='Watched it: rate it';$('f-date').value=today();$('f-seen').hidden=true;$('rated').scrollIntoView({block:'center'})});
 function openForm(it,seen){
   editing=it||null;meta=it?.meta||null;
   $('f-title').value=it?it.title:'';
@@ -415,14 +415,14 @@ $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   const title=$('f-title').value.trim();
-  if(!title){$('ferr').textContent='Bir ad yaz.';return}
+  if(!title){$('ferr').textContent='Enter a title.';return}
   const wl=status==='watchlist';
-  if(!wl&&!score){$('ferr').textContent='1 ile 10 arasında bir puan seç.';return}
+  if(!wl&&!score){$('ferr').textContent='Pick a rating from 1 to 10.';return}
   const moved=editing&&editing.status==='watchlist'&&!wl;
   const it={id:editing?editing.id:newId(),title,status,kind,score:wl?0:score+(half?.5:0),date:wl?today():($('f-date').value||today()),note:$('f-note').value.trim(),meta,created:editing?editing.created:Date.now(),updated:Date.now()};
-  const was=!!editing;put(it);closeForm();toast(moved?'İzlediklerine taşındı':was?'Güncellendi':wl?'İzleyeceklerine eklendi':'Kaydedildi');
+  const was=!!editing;put(it);closeForm();toast(moved?'Moved to Watched':was?'Updated':wl?'Added to watchlist':'Saved');
 });
-$('f-del').addEventListener('click',()=>{if(!editing)return;const it=editing;remove(it.id);lastDeleted=it;closeForm();toast('“'+it.title+'” silindi',true)});
+$('f-del').addEventListener('click',()=>{if(!editing)return;const it=editing;remove(it.id);lastDeleted=it;closeForm();toast('“'+it.title+'” deleted',true)});
 $('undo').addEventListener('click',()=>{if(lastDeleted){put({...lastDeleted,updated:Date.now()});lastDeleted=null;$('toast').classList.remove('on')}});
 function toast(msg,undo){$('tmsg').textContent=msg;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:2200)}
 
@@ -441,40 +441,40 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeSe
 $('savekey').addEventListener('click',async()=>{
   const k=$('key').value.trim().replace(/^Bearer\s+/i,'');
   const m=$('keymsg');m.className='err';
-  if(!k){m.textContent='Önce anahtarı yapıştır.';return}
-  ls.set(LK,k);m.textContent='Deneniyor…';
-  try{await tmdb('/configuration');m.className='err ok';m.textContent='Anahtar çalışıyor. Artık film adını yazınca bilgiler gelecek.'}
-  catch(e){m.textContent=e?.code==='badkey'?'TMDB bu anahtarı kabul etmedi. Tamamını kopyaladığından emin ol.':'TMDB\'ye ulaşılamadı; anahtar kaydedildi, internet gelince tekrar dene.'}
+  if(!k){m.textContent='Paste the key first.';return}
+  ls.set(LK,k);m.textContent='Testing…';
+  try{await tmdb('/configuration');m.className='err ok';m.textContent='Key works. Details will now appear when you type a title.'}
+  catch(e){m.textContent=e?.code==='badkey'?'TMDB rejected this key. Make sure you copied all of it.':'Could not reach TMDB; the key is saved, try again when online.'}
 });
-$('saveokey').addEventListener('click',async()=>{const k=$('okey').value.trim(),m=$('okeymsg');m.className='err';if(!k){ls.del(LO);m.textContent='IMDb anahtarı kaldırıldı.';return}ls.set(LO,k);m.textContent='Deneniyor…';const r=await omdb('tt0111161');if(r){m.className='err ok';m.textContent='Çalışıyor. Yeni eklediğin filmlerde IMDb puanı görünecek.'}else m.textContent='OMDb bu anahtarı kabul etmedi ya da ulaşılamadı. E-postandaki etkinleştirme bağlantısına tıkladığından emin ol.'});
+$('saveokey').addEventListener('click',async()=>{const k=$('okey').value.trim(),m=$('okeymsg');m.className='err';if(!k){ls.del(LO);m.textContent='IMDb key removed.';return}ls.set(LO,k);m.textContent='Testing…';const r=await omdb('tt0111161');if(r){m.className='err ok';m.textContent='Works. IMDb ratings will show on titles you add from now on.'}else m.textContent='OMDb rejected the key or could not be reached. Make sure you clicked the activation link in the email.'});
 $('ghsave').addEventListener('click',async()=>{
   const t=$('ghtok').value.trim(),repo=($('ghrepo').value.trim()||'watchery-backup').replace(/^.*\//,''),m=$('ghmsg');m.className='err';
-  if(!t){m.textContent='Önce GitHub anahtarını yapıştır.';return}
-  m.textContent='Bağlanılıyor…';
+  if(!t){m.textContent='Paste your GitHub token first.';return}
+  m.textContent='Connecting…';
   const prev=gh;gh={token:t,repo};
   try{
     const u=await ghApi('/user');gh.owner=u.login;
     const rp=await ghApi('/repos/'+gh.owner+'/'+encodeURIComponent(repo));
-    if(!rp.private){gh=prev;m.textContent='Bu depo herkese açık. Yedek için gizli (Private) bir depo kullan.';return}
+    if(!rp.private){gh=prev;m.textContent='This repo is public. Use a private repo for backups.';return}
     gh.dirty=true;ghSave();await backup();
     if(gh.err){m.textContent=gh.err}else ghStatus();
-  }catch(e){gh=prev;m.textContent=bkErr(e)||'GitHub\'a ulaşılamadı. İnternetini kontrol edip tekrar dene.'}
+  }catch(e){gh=prev;m.textContent=bkErr(e)||'Could not reach GitHub. Check your connection and try again.'}
 });
 $('ghoff').addEventListener('click',()=>{gh={};ls.del(LG);$('ghtok').value='';bkWarn('');ghStatus()});
-$('ghrestore').addEventListener('click',async()=>{const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Önce anahtarı kaydet.';return}m.textContent='Eşitleniyor…';const n0=items.length;await backup();if(!gh.err){m.className='err ok';m.textContent='Eşitlendi. '+items.length+' kayıt'+(items.length>n0?' ('+(items.length-n0)+' yeni geldi)':'')+'.'}});
-$('clearkey').addEventListener('click',()=>{ls.del(LK);$('key').value='';$('keymsg').className='err';$('keymsg').textContent='Anahtar silindi.'});
+$('ghrestore').addEventListener('click',async()=>{const m=$('ghmsg');m.className='err';if(!gh.token){m.textContent='Save your token first.';return}m.textContent='Syncing…';const n0=items.length;await backup();if(!gh.err){m.className='err ok';m.textContent='Synced. '+items.length+' entries'+(items.length>n0?' ('+(items.length-n0)+' new)':'')+'.'}});
+$('clearkey').addEventListener('click',()=>{ls.del(LK);$('key').value='';$('keymsg').className='err';$('keymsg').textContent='Key removed.'});
 $('copy').addEventListener('click',async()=>{
   const data=JSON.stringify(items.map(({id,...r})=>r));
-  try{await navigator.clipboard.writeText(data);$('bkmsg').textContent=items.length+' kayıt panoya kopyalandı.'}
-  catch(e){$('imp').value=data;$('imp').select();$('bkmsg').textContent='Kopyalanamadı; metin kutuya yazıldı, oradan seçip kopyala.'}
+  try{await navigator.clipboard.writeText(data);$('bkmsg').textContent=items.length+' entries copied to the clipboard.'}
+  catch(e){$('imp').value=data;$('imp').select();$('bkmsg').textContent='Could not copy; the text is in the box below, select and copy it from there.'}
 });
 $('doimp').addEventListener('click',()=>{
-  let arr;try{arr=JSON.parse($('imp').value)}catch(e){$('bkmsg').textContent='Metin okunamadı. Yedeğin tamamını yapıştırdığından emin ol.';return}
-  if(!Array.isArray(arr)){$('bkmsg').textContent='Bu bir yedek metni gibi görünmüyor.';return}
-  const keys=new Set(items.map(x=>x.title.toLocaleLowerCase('tr')+'|'+x.date));
+  let arr;try{arr=JSON.parse($('imp').value)}catch(e){$('bkmsg').textContent='Could not read that. Make sure you pasted the whole backup.';return}
+  if(!Array.isArray(arr)){$('bkmsg').textContent='That does not look like a Watchery backup.';return}
+  const keys=new Set(items.map(x=>x.title.toLocaleLowerCase()+'|'+x.date));
   let n=0;
-  for(const o of arr){const c=clean(o);if(!c)continue;const k=c.title.toLocaleLowerCase('tr')+'|'+c.date;if(keys.has(k))continue;keys.add(k);items.push({id:newId(),...c});n++}
-  save();render();$('imp').value='';$('bkmsg').textContent=n+' kayıt geri yüklendi.';
+  for(const o of arr){const c=clean(o);if(!c)continue;const k=c.title.toLocaleLowerCase()+'|'+c.date;if(keys.has(k))continue;keys.add(k);items.push({id:newId(),...c});n++}
+  save();render();$('imp').value='';$('bkmsg').textContent=n+' entries restored.';
 });
 
 items=load();render();if(gh.err)bkWarn(gh.err);setTimeout(backup,800);
