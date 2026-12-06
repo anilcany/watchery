@@ -43,6 +43,13 @@ h1{font:700 clamp(32px,8.5vw,40px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro
 .dhead h2{margin:0 0 8px}
 .dorig{font-size:13px;color:var(--mut);margin-top:6px}
 .ddir{font-size:14px;margin-top:8px}
+.recs{display:grid;gap:10px;margin-top:10px}
+.rec{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:10px;border-radius:18px;background:var(--fill);align-items:start}
+.rec img,.rec .noimg{width:56px;height:84px;border-radius:10px;object-fit:cover;font-size:20px}
+.rec b{display:block;font-size:16px;line-height:1.25}
+.rec p{margin:4px 0 8px;font-size:14px;line-height:1.45}
+.rec .btn{height:36px;padding:0 14px;font-size:14px}
+.rec .btn[disabled]{opacity:.55}
 .ddir span{color:var(--mut)}
 .dnote{font-size:13px;color:var(--mut);margin:14px 4px 0}
 .mine{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:14px;border-radius:20px;background:var(--fill)}
@@ -150,7 +157,7 @@ label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:14px 
 <body>
 <header class="top"><div class="wrap">
   <div class="hd"><h1>Watchery</h1>
-  <div class="hbtn"><button class="gear" id="opensearch" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="gear" id="openset" aria-label="Settings and backup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+  <div class="hbtn"><button class="gear" id="openai" aria-label="AI recommendations"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></button><button class="gear" id="opensearch" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="gear" id="openset" aria-label="Settings and backup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="sbox" id="sbox" hidden><input class="search" id="q" type="search" placeholder="Search Watched and Watchlist" autocomplete="off" aria-label="Search Watched and Watchlist"><button type="button" class="btn" id="sclose">Cancel</button></div>
   <div class="stats" id="stats" hidden></div>
   <div id="bkwarn" hidden style="margin-top:10px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px"></div>
@@ -217,6 +224,11 @@ label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:14px 
     <input class="in" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="eyJhbGciOi…">
     <div class="acts"><button class="btn pri" id="savekey">Save and test</button><button class="btn" id="clearkey">Remove key</button></div>
     <div class="err" id="keymsg"></div>
+    <h3>AI recommendations (Gemini, free)</h3>
+    <p>Paste a free Gemini API key from Google AI Studio to get picks based on your ratings and watchlist. Free keys with no billing account are never charged; if the daily free limit is reached it simply stops until the next day. It stays on this device.</p>
+    <input class="in" id="gkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
+    <div class="acts"><button class="btn pri" id="savegkey">Save and test</button><button class="btn" id="cleargkey">Remove key</button></div>
+    <div class="err" id="gkeymsg"></div>
     <h3>IMDb rating (optional)</h3>
     <p>The TMDB rating comes automatically. To also see IMDb ratings, paste a free key from omdbapi.com here.</p>
     <input class="in" id="okey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 1a2b3c4d">
@@ -240,6 +252,17 @@ label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:14px 
   <div class="foot set-foot"><svg width="54" height="22" viewBox="0 0 54 22" aria-hidden="true"><rect width="54" height="22" rx="6" fill="#0d253f"/><text x="27" y="15.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#01b4e4">TMDB</text></svg><span>Movie data and posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></div>
   </div>
 </div>
+<div class="sheet" id="aisheet" role="dialog" aria-modal="true" aria-labelledby="aih"><div class="panel">
+  <button type="button" class="dx" id="ai-x" aria-label="Close">✕</button>
+  <h2 id="aih">For you</h2>
+  <p class="dtext" style="color:var(--mut);margin-bottom:6px">AI picks based on how you rated what you watched and what is on your watchlist.</p>
+  <div class="seg" id="ai-kind" role="group" aria-label="Type" style="display:inline-flex;margin-top:8px"><button type="button" data-k="any" aria-pressed="true">Both</button><button type="button" data-k="movie" aria-pressed="false">Movies</button><button type="button" data-k="series" aria-pressed="false">Series</button></div>
+  <label for="ai-mood">In the mood for (optional)</label>
+  <input class="in" id="ai-mood" maxlength="120" autocomplete="off" placeholder="e.g. a slow-burn thriller, something light">
+  <div class="acts"><button type="button" class="btn pri" id="ai-go">Get recommendations</button></div>
+  <div class="err" id="ai-msg"></div>
+  <div class="recs" id="ai-list"></div>
+</div></div>
 <div class="sheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="panel" id="dbody"></div></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="undo" hidden>Undo</button></div>
 
@@ -367,16 +390,22 @@ async function search(q){
 async function pick(id,type){
   $('f-hint').textContent='Fetching details…';$('sugg').innerHTML='';
   try{
-    const [d,cr]=await Promise.all([tmdb('/'+type+'/'+id,{language:'en-US',append_to_response:'external_ids'}),tmdb('/'+type+'/'+id+(type==='tv'?'/aggregate_credits':'/credits'),{language:'en-US'})]);
-    let ov=d.overview||'';
-    if(!ov){try{ov=(await tmdb('/'+type+'/'+id,{language:'en-US'})).overview||''}catch(e){}}
-    const cs=(cr.cast||[]).slice().sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,6),cast=cs.slice(0,3).map(c=>c.name),castP=castOf(cs);
-    meta=cleanMeta({tmdbId:id,mediaType:type,year:String(d.release_date||d.first_air_date||'').slice(0,4),poster:d.poster_path,overview:ov,cast,original:d.original_title||d.original_name,imdbId:d.imdb_id||d.external_ids?.imdb_id||'',vote:d.vote_count>=5?d.vote_average:0,imdb:await omdb(d.imdb_id||d.external_ids?.imdb_id),castP,dir:dirOf(type,d,cr),dirLabel:type==='tv'?'Created by':'Director',cv:1});
+    const {d,meta:mt}=await fetchMeta(id,type);meta=mt;
     $('f-title').value=d.title||d.name||$('f-title').value;
     setKind(type==='tv'?'dizi':'film');
     $('f-hint').textContent='';
     showDet();
   }catch(e){$('f-hint').textContent=e?.code==='badkey'?'Invalid TMDB key.':'Could not fetch details, try again.'}
+}
+async function fetchMeta(id,type){
+  {
+    const [d,cr]=await Promise.all([tmdb('/'+type+'/'+id,{language:'en-US',append_to_response:'external_ids'}),tmdb('/'+type+'/'+id+(type==='tv'?'/aggregate_credits':'/credits'),{language:'en-US'})]);
+    let ov=d.overview||'';
+    if(!ov){try{ov=(await tmdb('/'+type+'/'+id,{language:'en-US'})).overview||''}catch(e){}}
+    const cs=(cr.cast||[]).slice().sort((a,b)=>(a.order??99)-(b.order??99)).slice(0,6),cast=cs.slice(0,3).map(c=>c.name),castP=castOf(cs);
+    const meta=cleanMeta({tmdbId:id,mediaType:type,year:String(d.release_date||d.first_air_date||'').slice(0,4),poster:d.poster_path,overview:ov,cast,original:d.original_title||d.original_name,imdbId:d.imdb_id||d.external_ids?.imdb_id||'',vote:d.vote_count>=5?d.vote_average:0,imdb:await omdb(d.imdb_id||d.external_ids?.imdb_id),castP,dir:dirOf(type,d,cr),dirLabel:type==='tv'?'Created by':'Director',cv:1});
+    return{d,meta};
+  }
 }
 function showDet(){
   const m=meta;
@@ -445,6 +474,92 @@ async function loadCast(it){
 }
 $('dbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!dItem)return;const it=dItem;if(t.id==='d-close'||t.id==='d-x')closeDetail();else if(t.id==='d-edit'){closeDetail();openForm(it)}else if(t.id==='d-seen'){closeDetail();openForm(it,true)}});
 $('dsheet').addEventListener('click',e=>{if(e.target===$('dsheet'))closeDetail()});
+/* ---------- AI recommendations (Gemini) ---------- */
+const LGM='watchery.gemini';
+const gkey=()=>ls.get(LGM,'').trim();
+let aiKind='any',aiBusy=false,gModel=ls0('watchery.gmodel')||'';
+async function gemCall(model,body){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gkey()},body:JSON.stringify(body)});
+  if(r.status===429)throw{code:'limit'};
+  if(r.status===400||r.status===401||r.status===403){let j={};try{j=await r.json()}catch(e){}const m=String(j?.error?.message||'');throw{code:/api key/i.test(m)||r.status!==400?'badkey':'bad',msg:m}}
+  if(r.status===404)throw{code:'nomodel'};
+  if(!r.ok)throw{code:'http'};
+  return r.json();
+}
+async function pickModel(){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':gkey()}});
+  if(r.status===400||r.status===401||r.status===403)throw{code:'badkey'};
+  if(!r.ok)throw{code:'http'};
+  const j=await r.json();
+  const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace(/^models\//,'')).filter(n=>/flash/.test(n)&&!/(image|tts|live|audio|embed|thinking|exp)/.test(n));
+  const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
+  ms.sort((a,b)=>(/lite/.test(a)-/lite/.test(b))||(/preview/.test(a)-/preview/.test(b))||ver(b)-ver(a));
+  return ms[0]||'gemini-flash-latest';
+}
+async function gem(body){
+  const tries=[gModel||'gemini-flash-latest'];
+  for(let n=0;n<2;n++){
+    try{const j=await gemCall(tries[n],body);if(tries[n]!==gModel){gModel=tries[n];ls.set('watchery.gmodel',gModel)}return j}
+    catch(e){if(e.code==='nomodel'&&n===0){tries.push(await pickModel());continue}throw e}
+  }
+}
+const gemErr=e=>e?.code==='limit'?'You have reached today\'s free Gemini limit. It resets tomorrow, nothing is charged.':e?.code==='badkey'?'Gemini did not accept this key. Copy the whole key from Google AI Studio and try again.':'Could not reach Gemini. Check your connection and try again.';
+function tasteProfile(){
+  const W=items.filter(x=>x.status==='watched').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,80);
+  const L=items.filter(x=>x.status==='watchlist').slice(0,40);
+  const line=x=>`- ${x.title}${x.meta?.year?' ('+x.meta.year+')':''} [${x.kind==='dizi'?'series':'movie'}]`;
+  return{W,L,text:'Watched and rated by me (my score out of 10):\n'+(W.map(x=>line(x)+' my score '+x.score+(x.note?' note: '+x.note.slice(0,80).replace(/\s+/g,' '):'')).join('\n')||'(nothing yet)')+'\n\nAlready on my watchlist:\n'+(L.map(line).join('\n')||'(empty)')};
+}
+async function recommend(){
+  if(aiBusy)return;
+  const m=$('ai-msg');m.className='err';
+  if(!gkey()){m.textContent='Add your free Gemini key in Settings first.';return}
+  const t=tasteProfile();
+  if(!t.W.length&&!t.L.length){m.textContent='Rate a few titles or add some to your watchlist first, so the AI knows your taste.';return}
+  aiBusy=true;$('ai-go').disabled=true;m.className='err ok';m.textContent='Thinking…';$('ai-list').innerHTML='';
+  const want=aiKind==='movie'?'movies only':aiKind==='series'?'TV series only':'a mix of movies and TV series';
+  const mood=$('ai-mood').value.trim();
+  const prompt=`You are a film and TV recommendation assistant. Based on my viewing history below, recommend 8 titles I have NOT watched and that are NOT already on my watchlist. Recommend ${want}.${mood?' I am in the mood for: '+mood+'.':''} Lean towards what I rated highly and away from what I rated low. Use the official English title and the release year (first air year for series). For each, give one short sentence (max 25 words) on why it fits my taste, referring to titles I liked.\n\n${t.text}`;
+  try{
+    const j=await gem({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.8,responseMimeType:'application/json',responseSchema:{type:'ARRAY',items:{type:'OBJECT',properties:{title:{type:'STRING'},year:{type:'STRING'},type:{type:'STRING',enum:['movie','series']},reason:{type:'STRING'}},required:['title','type','reason']}}}});
+    const txt=(j?.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+    let arr=[];try{arr=JSON.parse(txt)}catch(e){const a=txt.indexOf('['),b=txt.lastIndexOf(']');if(a>=0&&b>a)arr=JSON.parse(txt.slice(a,b+1))}
+    const have=new Set(items.map(x=>x.title.toLowerCase()));
+    const recs=(Array.isArray(arr)?arr:[]).map(o=>({title:String(o?.title||'').slice(0,120).trim(),year:String(o?.year||'').slice(0,4),type:o?.type==='series'?'tv':'movie',reason:String(o?.reason||'').slice(0,300)})).filter(o=>o.title&&!have.has(o.title.toLowerCase())).slice(0,8);
+    if(!recs.length){m.className='err';m.textContent='No suggestions came back. Try again.';return}
+    m.textContent='';
+    window.__recs=recs;drawRecs(recs);
+    if(key())for(const rc of recs){try{const d=await tmdb('/search/'+rc.type,{query:rc.title,language:'en-US',...(rc.year?{[rc.type==='tv'?'first_air_date_year':'year']:rc.year}:{})});const h=(d.results||[])[0];if(h){rc.id=h.id;rc.poster=okPath(h.poster_path);rc.year=rc.year||String(h.release_date||h.first_air_date||'').slice(0,4);drawRecs(recs)}}catch(e){}}
+  }catch(e){m.className='err';m.textContent=gemErr(e)}
+  finally{aiBusy=false;$('ai-go').disabled=false}
+}
+function drawRecs(recs){
+  const have=new Set(items.map(x=>x.title.toLowerCase()));
+  $('ai-list').innerHTML=recs.map((rc,i)=>`<div class="rec">${rc.poster?`<img src="${IMG}w154${rc.poster}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="noimg">${esc(rc.title.charAt(0).toUpperCase())}</span>`}<div><b>${esc(rc.title)}</b><div class="meta"><span class="tag ${rc.type==='tv'?'dizi':'film'}">${rc.type==='tv'?'Series':'Movie'}</span>${rc.year?`<span>${esc(rc.year)}</span>`:''}</div><p>${esc(rc.reason)}</p>${have.has(rc.title.toLowerCase())?'<button class="btn" disabled>On your watchlist ✓</button>':`<button type="button" class="btn" data-rec="${i}">+ Watchlist</button>`}</div></div>`).join('');
+}
+$('ai-list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rec]');if(!b)return;const rc=(window.__recs||[])[+b.dataset.rec];if(!rc)return;
+  b.disabled=true;b.textContent='Adding…';
+  let mt=null,title=rc.title;
+  if(rc.id&&key()){try{const f=await fetchMeta(rc.id,rc.type);mt=f.meta;title=f.d.title||f.d.name||title}catch(e){}}
+  const now=Date.now();put({id:newId(),title,status:'watchlist',kind:rc.type==='tv'?'dizi':'film',score:0,date:today(),note:'',meta:mt,created:now,updated:now});
+  drawRecs(window.__recs);toast('Added to watchlist');
+});
+$('ai-go').addEventListener('click',recommend);
+$('ai-kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aiKind=b.dataset.k;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))});
+const closeAI=()=>$('aisheet').classList.remove('on');
+$('openai').addEventListener('click',()=>{$('ai-msg').className='err';$('ai-msg').textContent=gkey()?'':'To use this, add your free Gemini key in Settings.';$('aisheet').classList.add('on')});
+$('ai-x').addEventListener('click',closeAI);
+$('aisheet').addEventListener('click',e=>{if(e.target===$('aisheet'))closeAI()});
+$('savegkey').addEventListener('click',async()=>{
+  const k=$('gkey').value.trim(),m=$('gkeymsg');m.className='err';
+  if(!k){m.textContent='Paste the key first.';return}
+  ls.set(LGM,k);m.textContent='Testing…';
+  try{await gem({contents:[{role:'user',parts:[{text:'Reply with the word OK.'}]}],generationConfig:{maxOutputTokens:5}});m.className='err ok';m.textContent='Key works. Tap ✨ at the top for recommendations.'}
+  catch(e){m.textContent=gemErr(e)}
+});
+$('cleargkey').addEventListener('click',()=>{ls.del(LGM);$('gkey').value='';$('gkeymsg').className='err';$('gkeymsg').textContent='Key removed.'});
+
 /* ---------- search ---------- */
 $('opensearch').addEventListener('click',()=>{const open=$('sbox').hidden;$('sbox').hidden=!open;if(open)setTimeout(()=>$('q').focus(),30);else{$('q').value='';render()}});
 $('sclose').addEventListener('click',()=>{$('sbox').hidden=true;$('q').value='';render()});
@@ -501,12 +616,12 @@ $('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 {const s=ls.get(LS+'.sort','');if(s)$('sort').value=s}
 
 /* ---------- settings ---------- */
-const openSet=()=>{$('ghtok').value=gh.token||'';$('ghrepo').value=gh.repo||'watchery-backup';ghStatus();$('key').value=key();$('okey').value=okey();$('okeymsg').textContent='';$('keymsg').textContent='';$('bkmsg').textContent='';$('setsheet').classList.add('on')};
+const openSet=()=>{$('gkey').value=gkey();$('gkeymsg').textContent='';$('ghtok').value=gh.token||'';$('ghrepo').value=gh.repo||'watchery-backup';ghStatus();$('key').value=key();$('okey').value=okey();$('okeymsg').textContent='';$('keymsg').textContent='';$('bkmsg').textContent='';$('setsheet').classList.add('on')};
 const closeSet=()=>{$('setsheet').classList.remove('on');render()};
 $('openset').addEventListener('click',openSet);
 $('closeset').addEventListener('click',closeSet);
 $('setsheet').addEventListener('click',e=>{if(e.target===$('setsheet'))closeSet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeSet();closeDetail()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeSet();closeDetail();closeAI()}});
 $('savekey').addEventListener('click',async()=>{
   const k=$('key').value.trim().replace(/^Bearer\s+/i,'');
   const m=$('keymsg');m.className='err';
@@ -546,7 +661,7 @@ $('doimp').addEventListener('click',()=>{
   save();render();$('imp').value='';$('bkmsg').textContent=n+' entries restored.';
 });
 
-const BUILD='202612061219';
+const BUILD='202612061646';
 new MutationObserver(()=>document.body.classList.toggle('lock',!!document.querySelector('.sheet.on'))).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&String(j.v)>BUILD&&ls0('watchery.reloaded')!==String(j.v)&&!document.querySelector('.sheet.on')&&!$('setsheet').classList.contains('on')){try{localStorage.setItem('watchery.reloaded',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,300);
