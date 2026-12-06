@@ -481,7 +481,7 @@ $('doimp').addEventListener('click',()=>{
 });
 
 const BUILD='202612061023';
-async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&j.v!==BUILD&&!$('sheet').classList.contains('on')&&!$('setsheet').classList.contains('on'))location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}catch(e){}}
+async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&String(j.v)>BUILD&&ls0('watchery.reloaded')!==String(j.v)&&!$('sheet').classList.contains('on')&&!$('setsheet').classList.contains('on')){try{localStorage.setItem('watchery.reloaded',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,300);
 items=load();render();if(gh.err)bkWarn(gh.err);setTimeout(backup,800);
 try{navigator.storage?.persist?.()}catch(e){}
