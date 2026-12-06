@@ -226,7 +226,7 @@ label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:14px 
     <div class="err" id="keymsg"></div>
     <h3>AI recommendations (Gemini, free)</h3>
     <p>Paste a free Gemini API key from Google AI Studio to get picks based on your ratings and watchlist. Free keys with no billing account are never charged; if the daily free limit is reached it simply stops until the next day. It stays on this device.</p>
-    <input class="in" id="gkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…">
+    <input class="in" id="gkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… or AIza…">
     <div class="acts"><button class="btn pri" id="savegkey">Save and test</button><button class="btn" id="cleargkey">Remove key</button></div>
     <div class="err" id="gkeymsg"></div>
     <h3>IMDb rating (optional)</h3>
@@ -478,32 +478,45 @@ $('dsheet').addEventListener('click',e=>{if(e.target===$('dsheet'))closeDetail()
 const LGM='watchery.gemini';
 const gkey=()=>ls.get(LGM,'').trim();
 let aiKind='any',aiBusy=false,gModel=ls0('watchery.gmodel')||'';
+function pickModel(){return listModels().then(m=>m[0]||'gemini-flash-latest')}
 async function gemCall(model,body){
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gkey()},body:JSON.stringify(body)});
-  if(r.status===429)throw{code:'limit'};
-  if(r.status===400||r.status===401||r.status===403){let j={};try{j=await r.json()}catch(e){}const m=String(j?.error?.message||'');throw{code:/api key/i.test(m)||r.status!==400?'badkey':'bad',msg:m}}
-  if(r.status===404)throw{code:'nomodel'};
-  if(!r.ok)throw{code:'http'};
-  return r.json();
+  let r;
+  try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gkey()},body:JSON.stringify(body)})}
+  catch(e){throw{code:'net',msg:String(e?.message||e)}}
+  if(r.ok)return r.json();
+  let j={};try{j=await r.json()}catch(e){}
+  const msg=String(j?.error?.message||'').slice(0,200),why=JSON.stringify(j?.error?.details||'');
+  const keyBad=/api[ _]?key|ACCESS_TOKEN|API_KEY|UNAUTHENTICATED/i.test(msg+why);
+  if(r.status===429)throw{code:'limit',status:429,msg};
+  if(r.status===401||(r.status===400&&keyBad)||(r.status===403&&keyBad))throw{code:'badkey',status:r.status,msg};
+  if(r.status===404||r.status===403||(r.status===400&&/model/i.test(msg)))throw{code:'nomodel',status:r.status,msg,model};
+  if(r.status>=500)throw{code:'busy',status:r.status,msg,model};
+  throw{code:'http',status:r.status,msg,model};
 }
-async function pickModel(){
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':gkey()}});
-  if(r.status===400||r.status===401||r.status===403)throw{code:'badkey'};
-  if(!r.ok)throw{code:'http'};
-  const j=await r.json();
-  const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace(/^models\//,'')).filter(n=>/flash/.test(n)&&!/(image|tts|live|audio|embed|thinking|exp)/.test(n));
-  const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
-  ms.sort((a,b)=>(/lite/.test(a)-/lite/.test(b))||(/preview/.test(a)-/preview/.test(b))||ver(b)-ver(a));
-  return ms[0]||'gemini-flash-latest';
+async function listModels(){
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':gkey()}});
+    if(!r.ok)return[];
+    const j=await r.json();
+    const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name).replace(/^models\//,'')).filter(n=>/^gemini.*flash|^gemma/.test(n)&&!/(image|tts|live|audio|embed|exp)/.test(n));
+    const ver=n=>parseFloat((n.match(/(?:gemini|gemma)-(\d+(?:\.\d+)?)/)||[])[1]||0);
+    ms.sort((a,b)=>(/gemma/.test(a)-/gemma/.test(b))||(/preview/.test(a)-/preview/.test(b))||ver(b)-ver(a));
+    return ms.slice(0,8);
+  }catch(e){return[]}
 }
 async function gem(body){
-  const tries=[gModel||'gemini-flash-latest'];
-  for(let n=0;n<2;n++){
-    try{const j=await gemCall(tries[n],body);if(tries[n]!==gModel){gModel=tries[n];ls.set('watchery.gmodel',gModel)}return j}
-    catch(e){if(e.code==='nomodel'&&n===0){tries.push(await pickModel());continue}throw e}
+  let cands=[...new Set([gModel,'gemini-flash-latest','gemini-flash-lite-latest'].filter(Boolean))],listed=false,last=null;
+  for(let i=0;i<cands.length&&i<12;i++){
+    try{const j=await gemCall(cands[i],body);if(cands[i]!==gModel){gModel=cands[i];ls.set('watchery.gmodel',gModel)}return j}
+    catch(e){
+      last=e;
+      if(e.code==='badkey'||e.code==='limit'||e.code==='net')throw e;
+      if(!listed&&i===cands.length-1){listed=true;for(const m of await listModels())if(!cands.includes(m))cands.push(m)}
+    }
   }
+  throw last||{code:'http'};
 }
-const gemErr=e=>e?.code==='limit'?'You have reached today\'s free Gemini limit. It resets tomorrow, nothing is charged.':e?.code==='badkey'?'Gemini did not accept this key. Copy the whole key from Google AI Studio and try again.':'Could not reach Gemini. Check your connection and try again.';
+const gemErr=e=>e?.code==='limit'?'You have reached the free Gemini limit for now. It resets later, nothing is charged.':e?.code==='badkey'?'Gemini did not accept this key. In Google AI Studio open the key and use its Copy button to copy the full key, then paste it again.'+(e.msg?' (Google: '+e.msg+')':''):e?.code==='net'?'Could not connect to Gemini. Check your internet connection and try again.':'Gemini returned an error'+(e?.status?' '+e.status:'')+(e?.msg?': '+e.msg:'.')+' Please try again in a minute.';
 function tasteProfile(){
   const W=items.filter(x=>x.status==='watched').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,80);
   const L=items.filter(x=>x.status==='watchlist').slice(0,40);
@@ -552,9 +565,9 @@ $('openai').addEventListener('click',()=>{$('ai-msg').className='err';$('ai-msg'
 $('ai-x').addEventListener('click',closeAI);
 $('aisheet').addEventListener('click',e=>{if(e.target===$('aisheet'))closeAI()});
 $('savegkey').addEventListener('click',async()=>{
-  const k=$('gkey').value.trim(),m=$('gkeymsg');m.className='err';
+  const k=$('gkey').value.replace(/\s+/g,''),m=$('gkeymsg');m.className='err';
   if(!k){m.textContent='Paste the key first.';return}
-  ls.set(LGM,k);m.textContent='Testing…';
+  ls.set(LGM,k);ls.del('watchery.gmodel');gModel='';m.textContent='Testing…';
   try{await gem({contents:[{role:'user',parts:[{text:'Reply with the word OK.'}]}],generationConfig:{maxOutputTokens:5}});m.className='err ok';m.textContent='Key works. Tap ✨ at the top for recommendations.'}
   catch(e){m.textContent=gemErr(e)}
 });
@@ -661,7 +674,7 @@ $('doimp').addEventListener('click',()=>{
   save();render();$('imp').value='';$('bkmsg').textContent=n+' entries restored.';
 });
 
-const BUILD='202612061646';
+const BUILD='202612061711';
 new MutationObserver(()=>document.body.classList.toggle('lock',!!document.querySelector('.sheet.on'))).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&String(j.v)>BUILD&&ls0('watchery.reloaded')!==String(j.v)&&!document.querySelector('.sheet.on')&&!$('setsheet').classList.contains('on')){try{localStorage.setItem('watchery.reloaded',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,300);
