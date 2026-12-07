@@ -201,7 +201,10 @@ label{display:block;font-weight:600;font-size:13px;color:var(--mut);margin:14px 
     <div class="nums" id="f-score"></div>
     <div class="half"><button type="button" id="f-half" aria-pressed="false">+ ½</button><output id="f-out"></output></div>
     <label for="f-date">Date watched</label>
+    <div class="seg" id="f-when" role="group" aria-label="Date watched" style="display:inline-flex;margin-bottom:8px"><button type="button" data-w="day" aria-pressed="true">Date</button><button type="button" data-w="year" aria-pressed="false">Year only</button><button type="button" data-w="none" aria-pressed="false">Don't know</button></div>
     <input class="in" id="f-date" type="date">
+    <input class="in" id="f-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="e.g. 2015" hidden>
+    <div id="f-nodate" style="font-size:13px;color:var(--mut);margin:2px 4px 4px" hidden>No date. It will sit at the bottom when sorted by newest.</div>
     </div>
     <label for="f-note">Note</label>
     <textarea id="f-note" rows="3" maxlength="600" placeholder="A short note (optional)"></textarea>
@@ -274,7 +277,7 @@ const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const AY=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmtS=n=>String(n);
-const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?AY[+m[2]-1]+' '+(+m[3])+', '+m[1]:''};
+const fmtDate=s=>{if(/^\d{4}$/.test(s||''))return 'Sometime in '+s;if(s==='')return 'Not sure when';const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?AY[+m[2]-1]+' '+(+m[3])+', '+m[1]:''};
 const IMG='https://image.tmdb.org/t/p/';
 const okPath=p=>typeof p==='string'&&/^\/[A-Za-z0-9_\-]+\.(jpg|jpeg|png|webp)$/.test(p)?p:'';
 const LS='izlediklerim.v1',LK='izlediklerim.tmdb',LO='izlediklerim.omdb';
@@ -292,7 +295,7 @@ const clean=o=>{
   const t=String(o?.title||'').trim().slice(0,120);
   if(!t)return null;
   const s=Math.round(Number(o.score)*2)/2,wl=o.status==='watchlist';
-  return{title:t,status:wl?'watchlist':'watched',kind:o.kind==='dizi'?'dizi':'film',score:s>=1&&s<=10?s:(wl?0:5),date:/^\d{4}-\d{2}-\d{2}$/.test(o.date||'')?o.date:today(),note:String(o.note||'').slice(0,600),meta:cleanMeta(o.meta),created:Number(o.created)||Date.now(),updated:Number(o.updated)||Date.now()};
+  return{title:t,status:wl?'watchlist':'watched',kind:o.kind==='dizi'?'dizi':'film',score:s>=1&&s<=10?s:(wl?0:5),date:!wl&&o.date===''?'':(wl?/^\d{4}-\d{2}-\d{2}$/:/^\d{4}(-\d{2}-\d{2})?$/).test(o.date||'')?o.date:today(),note:String(o.note||'').slice(0,600),meta:cleanMeta(o.meta),created:Number(o.created)||Date.now(),updated:Number(o.updated)||Date.now()};
 };
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function load(){try{const a=JSON.parse(ls.get(LS,'[]'));return(Array.isArray(a)?a:[]).map(o=>{const c=clean(o);return c?{id:String(o.id||newId()),...c}:null}).filter(Boolean)}catch(e){return[]}}
@@ -585,14 +588,17 @@ $('f-half').addEventListener('click',()=>{if(score&&score<10)setScore(score,!hal
 $('f-score').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScore(+b.dataset.s,half)});
 $('f-kind').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)});
 
+let when='day';
+function setWhen(w){when=w;for(const x of $('f-when').children)x.setAttribute('aria-pressed',String(x.dataset.w===w));$('f-date').hidden=w!=='day';$('f-year').hidden=w!=='year';$('f-nodate').hidden=w!=='none'}
+$('f-when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setWhen(b.dataset.w);if(b.dataset.w==='year'&&!$('f-year').value)$('f-year').focus()});
 function setStatus(st){status=st;$('rated').hidden=st==='watchlist';$('f-seen').hidden=!(editing&&st==='watchlist');$('fh').textContent=editing?(st==='watchlist'?'Watchlist':'Edit entry'):(st==='watchlist'?'Add to watchlist':'New entry')}
-$('f-seen').addEventListener('click',()=>{setStatus('watched');$('fh').textContent='Watched it: rate it';$('f-date').value=today();$('f-seen').hidden=true;$('rated').scrollIntoView({block:'center'})});
+$('f-seen').addEventListener('click',()=>{setStatus('watched');$('fh').textContent='Watched it: rate it';$('f-date').value=today();setWhen('day');$('f-seen').hidden=true;$('rated').scrollIntoView({block:'center'})});
 function openForm(it,seen){
   editing=it||null;meta=it?.meta||null;
   $('f-title').value=it?it.title:'';
   setKind(it?it.kind:(filter==='dizi'?'dizi':'film'));
   setScore(it?it.score:0,it?undefined:false);
-  $('f-date').value=it&&it.status==='watched'?it.date:today();
+  {const d=it&&it.status==='watched'?it.date:today();setWhen(d===''?'none':/^\d{4}$/.test(d)?'year':'day');$('f-date').value=d.length===10?d:today();$('f-year').value=d.length===4?d:''}
   $('f-note').value=it?it.note:'';
   $('f-del').hidden=!it;$('ferr').textContent='';$('sugg').innerHTML='';
   $('f-hint').textContent='';
@@ -615,8 +621,9 @@ $('form').addEventListener('submit',e=>{
   if(!title){$('ferr').textContent='Enter a title.';return}
   const wl=status==='watchlist';
   if(!wl&&!score){$('ferr').textContent='Pick a rating from 1 to 10.';return}
+  if(!wl&&when==='year'){const y=+$('f-year').value;if(!/^\d{4}$/.test($('f-year').value.trim())||y<1900||y>new Date().getFullYear()){$('ferr').textContent='Enter a year like 2015.';return}}
   const moved=editing&&editing.status==='watchlist'&&!wl;
-  const it={id:editing?editing.id:newId(),title,status,kind,score:wl?0:score+(half?.5:0),date:wl?today():($('f-date').value||today()),note:$('f-note').value.trim(),meta,created:editing?editing.created:Date.now(),updated:Date.now()};
+  const it={id:editing?editing.id:newId(),title,status,kind,score:wl?0:score+(half?.5:0),date:wl?today():when==='none'?'':when==='year'?$('f-year').value.trim():($('f-date').value||today()),note:$('f-note').value.trim(),meta,created:editing?editing.created:Date.now(),updated:Date.now()};
   const was=!!editing;put(it);closeForm();toast(moved?'Moved to Watched':was?'Updated':wl?'Added to watchlist':'Saved');
 });
 $('f-del').addEventListener('click',()=>{if(!editing)return;const it=editing;remove(it.id);lastDeleted=it;closeForm();toast('“'+it.title+'” deleted',true)});
@@ -674,7 +681,7 @@ $('doimp').addEventListener('click',()=>{
   save();render();$('imp').value='';$('bkmsg').textContent=n+' entries restored.';
 });
 
-const BUILD='202612061711';
+const BUILD='202612070921';
 new MutationObserver(()=>document.body.classList.toggle('lock',!!document.querySelector('.sheet.on'))).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v&&String(j.v)>BUILD&&ls0('watchery.reloaded')!==String(j.v)&&!document.querySelector('.sheet.on')&&!$('setsheet').classList.contains('on')){try{localStorage.setItem('watchery.reloaded',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,300);
